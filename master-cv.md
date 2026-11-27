@@ -5,6 +5,14 @@ last_updated: YYYY-MM-DD
 schema_version: 2
 ---
 
+<!-- 
+PRIVACY NOTICE:
+This file is your personal career knowledge base and contains sensitive personal data
+(contact details, employment history, metrics, client context).
+
+Keep this repository PRIVATE on GitHub/GitLab to avoid exposing personal data publicly.
+-->
+
 # Master CV
 
 This is the single source of truth for your career information. It is deliberately more detailed than an application CV. Keep useful facts here even if they would not all appear in a finished document.

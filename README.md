@@ -19,7 +19,6 @@ An AI-augmented career knowledge base and application generator. Store your enti
 ```text
 .
 ├── master-cv.md                 # Your single source of truth (exhaustive, verified facts)
-├── master-cv-template.md        # Blank template — start here
 ├── AGENTS.md                    # Universal instructions for AI coding agents
 ├── .agents/
 │   └── skills/
@@ -44,20 +43,14 @@ An AI-augmented career knowledge base and application generator. Store your enti
 
 ## Getting Started
 
-**Fork this repo**, then follow the steps below.
+> [!IMPORTANT]
+> **Privacy First:** Create this repository as a **Private** repo (or keep your fork private) since `master-cv.md` will contain your personal contact details, unannounced work, metrics, and career history.
 
-### 1. Set Up Your Master CV
+### 1. Fill In Your Master CV
 
-Copy `master-cv-template.md` to `master-cv.md` and fill it in:
+Open [`master-cv.md`](master-cv.md) and fill in your career history.
 
-```bash
-cp master-cv-template.md master-cv.md
-echo "master-cv.md" >> .gitignore
-```
-
-The template is structured into sections covering your career history, skills, education, certifications, and application preferences. The more detail you add, the better your tailored outputs will be. Focus on **facts, metrics, and specific contributions** — rough notes are fine.
-
-> **Keep `master-cv.md` private.** Add it to `.gitignore` if you fork this repo publicly.
+The file is structured into sections covering your career history, skills, education, certifications, and application preferences. The more detail you add, the better your tailored outputs will be. Focus on **facts, metrics, and specific contributions** — rough notes are fine.
 
 ---
 

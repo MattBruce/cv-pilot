@@ -39,7 +39,6 @@ Before using this repository, ensure the following are available:
 ```text
 .
 ├── master-cv.md                 # Single source of truth (exhaustive, verified facts)
-├── master-cv-template.md        # Standardized blank template schema
 ├── prompts/
 │   ├── tailor-cv.md             # Reusable prompt & ATS constraints for CVs
 │   └── cover-letter.md          # Reusable prompt & constraints for cover letters
