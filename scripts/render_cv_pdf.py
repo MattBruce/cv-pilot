@@ -16,11 +16,9 @@ from pathlib import Path
 
 def escape_typst_text(text: str) -> str:
     """Escapes special Typst characters in normal body text."""
-    # Escape @ when not inside #link(...)
-    # Escape # when not a Typst keyword
-    text = re.sub(r'(?<!\\)@', r'\@', text)
-    # Escape standalone dollar signs
-    text = re.sub(r'(?<!\\)\$', r'\$', text)
+    # Escape characters that Typst treats as markup or code syntax
+    for char in ("#", "@", "$", "<", ">", "[", "]"):
+        text = re.sub(rf'(?<!\\){re.escape(char)}', rf'\\{char}', text)
     return text
 
 
@@ -227,14 +225,14 @@ def parse_markdown_to_typst(md_content: str) -> str:
   footer: context [
     #align(center)[
       #text(fill: rgb("#6e7781"), size: 8pt)[
-        {name} — Curriculum Vitae #h(6pt) | #h(6pt) Page #counter(page).display("1 of 1", both: true)
+        {escape_typst_text(name)} — Curriculum Vitae #h(6pt) | #h(6pt) Page #counter(page).display("1 of 1", both: true)
       ]
     ]
   ]
 )
 
 #set text(
-  font: ("Helvetica Neue", "Arial"),
+  font: ("Helvetica Neue", "Arial", "Liberation Sans", "DejaVu Sans"),
   size: 9pt,
   fill: rgb("#1f2328"),
   lang: "en",
