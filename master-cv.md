@@ -28,6 +28,19 @@ This is the single source of truth for your career information. It is deliberate
 
 ---
 
+# 0. Contact & Links
+
+- **Full name:** [Your Full Name]
+- **Location:** [City, Country]
+- **Right-to-work / Visa status:** [e.g. UK Citizen / Settled Status / Work Permit — optional]
+- **Email:** [you@example.com]
+- **Phone:** [+44 7700 900000]
+- **LinkedIn:** [https://linkedin.com/in/your-handle]
+- **GitHub / Portfolio:** [https://github.com/your-handle]
+- **Website / Other links:** [Optional]
+
+---
+
 # 1. Professional Overview
 
 ## Current professional headline

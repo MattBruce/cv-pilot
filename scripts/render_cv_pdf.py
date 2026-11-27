@@ -64,6 +64,28 @@ def convert_inline_markdown(text: str) -> str:
     return text
 
 
+def _is_contact_or_link(text: str) -> bool:
+    """Return True if the text looks like a contact detail or link (email, phone, URL)
+    rather than a location or right-to-work statement."""
+    lower = text.lower()
+    # Email address
+    if '@' in lower:
+        return True
+    # URLs / domains
+    if re.search(r'https?://', lower) or re.search(r'\b\w+\.\w+/', lower):
+        return True
+    # Known link platform names
+    if any(k in lower for k in ('linkedin', 'github', 'stackoverflow', 'stack overflow',
+                                 'portfolio', 'website')):
+        return True
+    # Phone number patterns (UK / international)
+    if re.search(r'(?:\+\d{1,3}[\s-]?|\b0)\d[\d\s-]{7,}', text):
+        return True
+    if any(k in lower for k in ('tel:', 'phone:', 'mobile:')):
+        return True
+    return False
+
+
 def parse_markdown_to_typst(md_content: str, paper: str = "a4", lang: str = "en", region: str = "gb") -> str:
     lines = md_content.splitlines()
     
@@ -104,6 +126,14 @@ def parse_markdown_to_typst(md_content: str, paper: str = "a4", lang: str = "en"
     # Skip any separator
     while i < len(lines) and (lines[i].strip() == "---" or not lines[i].strip()):
         i += 1
+
+    # Defensive: if headline contains a pipe separator and no specialisms were
+    # detected, split headline into title + specialisms (handles agents that
+    # merge them into one bold line, e.g. **Title | Spec, Spec, Spec**)
+    if headline and '|' in headline and not specialisms_line:
+        parts = headline.split('|', 1)
+        headline = parts[0].strip()
+        specialisms_line = parts[1].strip()
 
     # Process remaining sections
     body_elements = []
@@ -207,14 +237,32 @@ def parse_markdown_to_typst(md_content: str, paper: str = "a4", lang: str = "en"
 
     if contact_lines:
         header_parts.append('#v(4pt)')
-        # Format each contact line
-        rendered_contact_lines = []
+        # Flatten all contact items and classify into two tiers:
+        #   Tier 1 (location): Location, right-to-work, visa, nationality
+        #   Tier 2 (links):    Email, phone, LinkedIn, GitHub, portfolio, etc.
+        location_items = []
+        link_items = []
         for cline in contact_lines:
-            items = [convert_inline_markdown(part.strip()) for part in re.split(r'[\u2022|]', cline) if part.strip()]
-            if items:
-                rendered_contact_lines.append(" #h(6pt) • #h(6pt) ".join(items))
-        
-        contact_block_inner = " \\\n    ".join(rendered_contact_lines)
+            items = [part.strip() for part in re.split(r'[\u2022|]', cline) if part.strip()]
+            for item in items:
+                if _is_contact_or_link(item):
+                    link_items.append(item)
+                else:
+                    location_items.append(item)
+
+        tiers = []
+        if location_items:
+            rendered = " #h(6pt) • #h(6pt) ".join(
+                [convert_inline_markdown(it) for it in location_items]
+            )
+            tiers.append(rendered)
+        if link_items:
+            rendered = " #h(6pt) • #h(6pt) ".join(
+                [convert_inline_markdown(it) for it in link_items]
+            )
+            tiers.append(rendered)
+
+        contact_block_inner = " \\\n    ".join(tiers)
         header_parts.append(f'#text(size: 10pt, fill: rgb("#57606a"))[\n    {contact_block_inner}\n  ]')
 
     header_typst = "\n  ".join(header_parts)

@@ -67,7 +67,8 @@ Write `applications/<application-folder>/tailored-cv.md` adhering strictly to th
 - **Visual & Layout Aesthetics:** Clean, modern, minimalist aesthetic. Single-column reading hierarchy with restrained colour palette (dark charcoal primary, muted grey secondary, single blue accent) handled cleanly by the PDF compiler. Strictly avoid decorative graphics, icons, coloured panels, progress bars, or skill rating widgets.
 - **Length Constraint:** Max 2 pages (~800–1,000 words total).
 - **Header Structure (Strict Format):**
-  Use the deliberate multi-tier header to ensure clean layout without unpredictable wrapping:
+  Use the deliberate multi-tier header to ensure clean layout without unpredictable wrapping.
+  Each line below MUST be a separate line in the output markdown:
   ```markdown
   # [Candidate Name]
   **[Target Role / Professional Title]**
@@ -75,8 +76,12 @@ Write `applications/<application-folder>/tailored-cv.md` adhering strictly to th
   [Location] • [Right-to-work / Visa Status]
   [Email] • [Phone] • [LinkedIn URL] • [GitHub / Portfolio URL]
   ```
+  - Line 2 is the professional title ONLY. Do NOT append specialisms or keywords to it.
+  - Line 3 is plain text (NOT bold). Use centred dot (`•`) separators.
+  - Lines 4 and 5 each group related items on a SINGLE line with `•` separators.
+  - Do NOT use label prefixes (e.g. write `alex@example.com`, not `Email: alex@example.com`).
+  - Do NOT list each contact field on its own line; group them into lines 4 and 5 exactly as shown.
   - Keep right-to-work information discreet and paired with location.
-  - Avoid combining all contact information into one run-on line.
 - **Section Headings:** Use bold uppercase markdown headings (e.g. `## PROFESSIONAL PROFILE`, `## CORE COMPETENCIES`, `## EMPLOYMENT HISTORY`).
 - **Spelling:** Default to UK English (`-ise`, `colour`, `licence`) unless the user specifies otherwise in Section 13 of `master-cv.md`.
 - **Professional Profile (3–4 sentences):** Identity, core technical specialisms, standout scale/impact metrics, and immediate value proposition for the target company.

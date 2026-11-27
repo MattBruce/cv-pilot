@@ -40,7 +40,8 @@ Before writing the CV, provide a concise alignment summary:
 Draft the tailored CV in clean Markdown using standard single-column layout adhering to publication-grade typesetting standards:
 
 1. **Header Structure (Strict Format):**
-   Use this exact multi-line structure for clean typographic hierarchy and wrapping control:
+   Use this exact multi-line structure for clean typographic hierarchy and wrapping control.
+   Each line below MUST be a separate line in the output markdown:
    ```markdown
    # [Candidate Full Name]
    **[Target Professional Title]**
@@ -48,9 +49,12 @@ Draft the tailored CV in clean Markdown using standard single-column layout adhe
    [Location] • [Right-to-work / Visa Status]
    [Email] • [Phone] • [LinkedIn URL] • [GitHub / Portfolio URL]
    ```
+   - Line 2 is the professional title ONLY. Do NOT append specialisms or keywords to it.
+   - Line 3 is plain text (NOT bold). Use centred dot (`•`) separators.
+   - Lines 4 and 5 each group related items on a SINGLE line with `•` separators.
+   - Do NOT use label prefixes (e.g. write `alex@example.com`, not `Email: alex@example.com`).
+   - Do NOT list each contact field on its own line; group them into lines 4 and 5 exactly as shown.
    - Keep right-to-work information discreet and paired with location.
-   - Use centred dot (`•`) separators.
-   - Do not combine all contact details into a single unformatted run-on line.
 
 2. **Section Headings:**
    - Use bold markdown headings (`## HEADING NAME`) in uppercase.

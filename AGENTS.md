@@ -83,12 +83,14 @@ When the user instructs you to prepare, tailor, or generate an application for a
    - Target max 2 pages (~800–1,000 words).
    - Clean, modern, minimalist aesthetic. Single-column reading hierarchy with restrained styling: dark charcoal primary text, muted grey secondary text, and single blue accent.
    - Strictly avoid decorative graphics, icons, coloured panels, progress bars, or skill rating widgets.
-   - Header formatting (multi-tier to prevent wrapping):
+   - Header formatting (multi-tier to prevent wrapping — each line below MUST be a separate line in the markdown):
      - Line 1: `# Candidate Name` (bold, 30–34pt equivalent)
-     - Line 2: `**Professional Title**` (blue accent, 18–20pt equivalent)
-     - Line 3: `Specialism 1 • Specialism 2 • Specialism 3` (centred dot separators)
-     - Line 4: `Location • Right-to-work / Visa status` (discreetly presented)
-     - Line 5: `Email • Phone • LinkedIn • GitHub/Portfolio`
+     - Line 2: `**Professional Title**` (blue accent, 18–20pt equivalent — title ONLY, do NOT append specialisms)
+     - Line 3: `Specialism 1 • Specialism 2 • Specialism 3` (plain text, centred dot separators — NOT bold)
+     - Line 4: `Location • Right-to-work / Visa status` (grouped on one line, discreetly presented)
+     - Line 5: `Email • Phone • LinkedIn • GitHub/Portfolio` (grouped on one line)
+     - Do NOT use label prefixes (e.g. write `alex@example.com`, not `Email: alex@example.com`).
+     - Do NOT list each contact field on its own line; group them into lines 4 and 5 exactly as shown.
    - Bold uppercase section headings (`## HEADING NAME`) with subtle horizontal dividers.
    - Tailor professional profile (3–4 sentences) to the target role.
    - Select 8–12 relevant skills.
