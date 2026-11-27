@@ -70,7 +70,8 @@ def parse_markdown_to_typst(md_content: str) -> str:
     
     name = "[Your Name]"  # Fallback — overridden by the `# Heading` in tailored-cv.md
     headline = ""
-    contact_items = []
+    specialisms_line = ""
+    contact_lines = []
     
     i = 0
     # 1. Parse header block
@@ -82,7 +83,7 @@ def parse_markdown_to_typst(md_content: str) -> str:
             break
         i += 1
         
-    # Find headline and contact items
+    # Find headline, specialisms, and contact info
     while i < len(lines):
         line = lines[i].strip()
         if line.startswith("## ") or line == "---":
@@ -90,11 +91,15 @@ def parse_markdown_to_typst(md_content: str) -> str:
         if line.startswith("**") and line.endswith("**") and not headline:
             headline = line.strip("*").strip()
         elif line.startswith("- "):
+            # Bulleted contact items
             raw_contact = line[2:].strip()
-            # Split by | if present
-            parts = [p.strip() for p in raw_contact.split("|")]
-            for p in parts:
-                contact_items.append(p)
+            contact_lines.append(raw_contact)
+        elif line:
+            # Unbulleted header line: could be specialisms line or contact line
+            if not specialisms_line and not any(k in line.lower() for k in ["linkedin", "github", "http", "@", "right to work", "visa", "citizen", "tel:", "+44"]):
+                specialisms_line = line
+            else:
+                contact_lines.append(line)
         i += 1
 
     # Skip any separator
@@ -109,7 +114,7 @@ def parse_markdown_to_typst(md_content: str) -> str:
     def flush_role_block():
         nonlocal current_role_lines, in_role_block
         if current_role_lines:
-            body_elements.append("#block(breakable: true)[\n" + "\n".join(current_role_lines) + "\n]\n#v(4pt)")
+            body_elements.append("#block(breakable: true)[\n" + "\n".join(current_role_lines) + "\n]\n#v(5pt)")
             current_role_lines = []
             in_role_block = False
 
@@ -127,11 +132,11 @@ def parse_markdown_to_typst(md_content: str) -> str:
             flush_role_block()
             section_title = sline[3:].strip().upper()
             body_elements.append(f"""
-#v(6pt)
-#block(width: 100%, stroke: (bottom: 0.75pt + rgb("#d0d7de")), inset: (bottom: 3pt))[
-  #text(size: 10pt, weight: "bold", fill: rgb("#0d1117"))[{section_title}]
+#v(10pt)
+#block(width: 100%, stroke: (bottom: 0.8pt + rgb("#d0d7de")), inset: (bottom: 4pt))[
+  #text(size: 15pt, weight: "bold", fill: rgb("#1f2328"))[{section_title}]
 ]
-#v(2pt)
+#v(4pt)
 """)
             i += 1
             continue
@@ -140,13 +145,13 @@ def parse_markdown_to_typst(md_content: str) -> str:
             flush_role_block()
             in_role_block = True
             role_title = convert_inline_markdown(sline[4:].strip())
-            header_lines = [f"#text(weight: \"bold\", size: 9.5pt, fill: rgb(\"#0d1117\"))[{role_title}] \\"]
+            header_lines = [f"#text(weight: \"bold\", size: 10.5pt, fill: rgb(\"#1f2328\"))[{role_title}] \\"]
             i += 1
             # Check if next line is dates (e.g. *2026-04 – Present | Permanent*)
             if i < len(lines) and lines[i].strip().startswith("*") and lines[i].strip().endswith("*"):
                 date_str = lines[i].strip().strip("*").strip()
                 date_str = convert_inline_markdown(date_str)
-                header_lines.append(f"#text(style: \"italic\", size: 8.5pt, fill: rgb(\"#57606a\"))[{date_str}]")
+                header_lines.append(f"#text(style: \"italic\", size: 9pt, fill: rgb(\"#57606a\"))[{date_str}]")
                 i += 1
             current_role_lines.append("#block(breakable: false, width: 100%)[\n" + "\n".join(header_lines) + "\n]\n#v(2pt)")
             continue
@@ -155,7 +160,7 @@ def parse_markdown_to_typst(md_content: str) -> str:
             # Sub-heading (e.g. achievement title)
             sub_title = convert_inline_markdown(sline[5:].strip())
             target = current_role_lines if in_role_block else body_elements
-            target.append(f"\n#text(weight: \"semibold\", size: 9pt, fill: rgb(\"#24292f\"))[{sub_title}]\n")
+            target.append(f"\n#text(weight: \"semibold\", size: 9.5pt, fill: rgb(\"#1f2328\"))[{sub_title}]\n")
             i += 1
             continue
 
@@ -185,14 +190,35 @@ def parse_markdown_to_typst(md_content: str) -> str:
 
     flush_role_block()
 
-    # Format contact items into clean horizontal line
-    formatted_contacts = []
-    for item in contact_items:
-        # Strip leading **Key:** if present
-        clean_item = convert_inline_markdown(item)
-        formatted_contacts.append(clean_item)
-    
-    contacts_str = " #h(6pt) • #h(6pt) ".join(formatted_contacts)
+    # Format header elements
+    header_parts = [
+        f'#text(size: 30pt, weight: "bold", fill: rgb("#1f2328"))[{escape_typst_text(name)}] \\'
+    ]
+
+    if headline:
+        header_parts.append('#v(3pt)')
+        header_parts.append(f'#text(size: 18pt, weight: "medium", fill: rgb("#0969da"))[{escape_typst_text(headline)}] \\')
+
+    if specialisms_line:
+        # Normalise separators in specialisms line
+        spec_items = [convert_inline_markdown(part.strip()) for part in re.split(r'[\u2022|]', specialisms_line) if part.strip()]
+        spec_formatted = " #h(5pt) • #h(5pt) ".join(spec_items)
+        header_parts.append('#v(4pt)')
+        header_parts.append(f'#text(size: 11pt, weight: "medium", fill: rgb("#1f2328"))[{spec_formatted}] \\')
+
+    if contact_lines:
+        header_parts.append('#v(4pt)')
+        # Format each contact line
+        rendered_contact_lines = []
+        for cline in contact_lines:
+            items = [convert_inline_markdown(part.strip()) for part in re.split(r'[\u2022|]', cline) if part.strip()]
+            if items:
+                rendered_contact_lines.append(" #h(6pt) • #h(6pt) ".join(items))
+        
+        contact_block_inner = " \\\n    ".join(rendered_contact_lines)
+        header_parts.append(f'#text(size: 10pt, fill: rgb("#57606a"))[\n    {contact_block_inner}\n  ]')
+
+    header_typst = "\n  ".join(header_parts)
 
     typst_doc = f"""// Auto-generated by Master CV Typst Compiler
 #set page(
@@ -210,7 +236,7 @@ def parse_markdown_to_typst(md_content: str) -> str:
 #set text(
   font: ("Helvetica Neue", "Arial"),
   size: 9pt,
-  fill: rgb("#24292f"),
+  fill: rgb("#1f2328"),
   lang: "en",
   region: "gb",
   spacing: 110%,
@@ -221,16 +247,10 @@ def parse_markdown_to_typst(md_content: str) -> str:
 
 // Header
 #align(center)[
-  #text(size: 19pt, weight: "bold", fill: rgb("#0d1117"))[{name}] \\
-  #v(2pt)
-  #text(size: 10.5pt, weight: "medium", fill: rgb("#0969da"))[{escape_typst_text(headline)}] \\
-  #v(4pt)
-  #text(size: 8pt, fill: rgb("#57606a"))[
-    {contacts_str}
-  ]
+  {header_typst}
 ]
 
-#v(4pt)
+#v(6pt)
 
 {"".join(body_elements)}
 """

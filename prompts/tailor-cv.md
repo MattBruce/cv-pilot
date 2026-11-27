@@ -37,24 +37,52 @@ Before writing the CV, provide a concise alignment summary:
 3. **Gaps / Missing Criteria:** Any essential requirements in the JD that are NOT present in my Master CV. (CRITICAL: Do NOT invent experience to fill these gaps. Simply flag them for me).
 
 #### Step 2: The Tailored CV
-Draft the tailored CV in clean Markdown using standard single-column layout:
-1. **Contact & Header:** Name, headline tailored to the target role, location, LinkedIn/GitHub/Portfolio links.
-2. **Professional Profile (3-4 sentences):** Who I am, core domain strengths, key achievement highlight, and target value proposition for this specific role.
-3. **Core Competencies / Key Skills:** A clean, bulleted list of 8-12 high-priority skills directly relevant to the JD.
-4. **Employment History:**
+Draft the tailored CV in clean Markdown using standard single-column layout adhering to publication-grade typesetting standards:
+
+1. **Header Structure (Strict Format):**
+   Use this exact multi-line structure for clean typographic hierarchy and wrapping control:
+   ```markdown
+   # [Candidate Full Name]
+   **[Target Professional Title]**
+   [Specialism 1] • [Specialism 2] • [Specialism 3] • [Specialism 4]
+   [Location] • [Right-to-work / Visa Status]
+   [Email] • [Phone] • [LinkedIn URL] • [GitHub / Portfolio URL]
+   ```
+   - Keep right-to-work information discreet and paired with location.
+   - Use centred dot (`•`) separators.
+   - Do not combine all contact details into a single unformatted run-on line.
+
+2. **Section Headings:**
+   - Use bold markdown headings (`## HEADING NAME`) in uppercase.
+   - Distinct sections: `## PROFESSIONAL PROFILE`, `## CORE COMPETENCIES`, `## EMPLOYMENT HISTORY`, `## EDUCATION & CERTIFICATIONS`, etc.
+
+3. **Professional Profile (3-4 sentences):**
+   - Who I am, core domain strengths, key achievement highlight, and target value proposition for this specific role.
+
+4. **Core Competencies / Key Skills:**
+   - A clean, bulleted list of 8-12 high-priority skills directly relevant to the JD.
+
+5. **Employment History:**
    - Order roles chronologically (most recent first).
+   - Format role headings consistently:
+     ```markdown
+     ### [Role Title] — [Company Name]
+     *[YYYY-MM – Present/YYYY-MM] | [Location]*
+     ```
    - Prioritise 3-5 high-impact bullet points for recent roles using the formula:
      `[Active Verb] + [Context / Challenge] + [Action / Technologies] + [Measurable Outcome / Impact]`
    - Select achievements that provide evidence for the job requirements. De-emphasise or omit achievements that are irrelevant to this specific role.
    - For older/earlier roles, use a concise 1-2 line summary.
-5. **Education & Certifications:** Relevant qualifications and credentials.
-6. **Projects / Community (if applicable & relevant):** Only include if they reinforce key criteria for this specific job.
+
+6. **Education & Certifications:** Relevant qualifications and credentials.
+
+7. **Projects / Community (if applicable & relevant):** Only include if they reinforce key criteria for this specific job.
 
 ---
 
 ### Strict Quality Guardrails
 - **Zero Hallucination:** You may rephrase, re-order, and emphasise, but you must NEVER invent metrics, dates, tools, companies, or responsibilities not documented in the Master CV.
-- **ATS Safe:** No tables, no columns, no icon fonts, no nested HTML blocks. Clean, standard Markdown only.
+- **ATS Safe & Minimalist:** Single-column layout with consistent visual hierarchy. No HTML tables, multicolumn divs, SVG icons, coloured panels, progress bars, or skill rating widgets.
 - **Fact Audit:** At the very end of your response, output a "Verification Checklist" listing any numbers, estimates, or assumptions that I need to personally verify before sending.
 
 ### Human Voice and Anti-Template Checks

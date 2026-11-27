@@ -81,9 +81,18 @@ When the user instructs you to prepare, tailor, or generate an application for a
    - Identify and list missing criteria or unaddressed requirements (gaps).
 3. **Write `applications/<folder>/tailored-cv.md`:**
    - Target max 2 pages (~800–1,000 words).
-   - Tailor headline and professional profile to the role.
+   - Clean, modern, minimalist aesthetic. Single-column reading hierarchy with restrained styling: dark charcoal primary text, muted grey secondary text, and single blue accent.
+   - Strictly avoid decorative graphics, icons, coloured panels, progress bars, or skill rating widgets.
+   - Header formatting (multi-tier to prevent wrapping):
+     - Line 1: `# Candidate Name` (bold, 30–34pt equivalent)
+     - Line 2: `**Professional Title**` (blue accent, 18–20pt equivalent)
+     - Line 3: `Specialism 1 • Specialism 2 • Specialism 3` (centred dot separators)
+     - Line 4: `Location • Right-to-work / Visa status` (discreetly presented)
+     - Line 5: `Email • Phone • LinkedIn • GitHub/Portfolio`
+   - Bold uppercase section headings (`## HEADING NAME`) with subtle horizontal dividers.
+   - Tailor professional profile (3–4 sentences) to the target role.
    - Select 8–12 relevant skills.
-   - Prioritize 3–5 high-impact STAR bullet points per recent role (`[Active Verb] + [Context/Challenge] + [Action/Tech] + [Outcome/Impact]`).
+   - Prioritize 3–5 high-impact bullet points per recent role (`[Active Verb] + [Context/Challenge] + [Action/Tech] + [Outcome/Impact]`).
    - Summarize older roles in 1–2 lines.
 4. **Write `applications/<folder>/cover-letter.md`:**
    - Target max 350–400 words (3–4 paragraphs).

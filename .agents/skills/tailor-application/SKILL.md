@@ -64,14 +64,30 @@ Before drafting the documents, perform a strategic alignment check:
 
 ### Step 3: Generate the Tailored CV (`tailored-cv.md`)
 Write `applications/<application-folder>/tailored-cv.md` adhering strictly to these standards:
+- **Visual & Layout Aesthetics:** Clean, modern, minimalist aesthetic. Single-column reading hierarchy with restrained colour palette (dark charcoal primary, muted grey secondary, single blue accent) handled cleanly by the PDF compiler. Strictly avoid decorative graphics, icons, coloured panels, progress bars, or skill rating widgets.
 - **Length Constraint:** Max 2 pages (~800–1,000 words total).
-- **Format:** ATS-compliant single-column Markdown. No tables, multi-column layouts, HTML divs, or custom icon fonts.
+- **Header Structure (Strict Format):**
+  Use the deliberate multi-tier header to ensure clean layout without unpredictable wrapping:
+  ```markdown
+  # [Candidate Name]
+  **[Target Role / Professional Title]**
+  [Specialism 1] • [Specialism 2] • [Specialism 3] • [Specialism 4]
+  [Location] • [Right-to-work / Visa Status]
+  [Email] • [Phone] • [LinkedIn URL] • [GitHub / Portfolio URL]
+  ```
+  - Keep right-to-work information discreet and paired with location.
+  - Avoid combining all contact information into one run-on line.
+- **Section Headings:** Use bold uppercase markdown headings (e.g. `## PROFESSIONAL PROFILE`, `## CORE COMPETENCIES`, `## EMPLOYMENT HISTORY`).
 - **Spelling:** Default to UK English (`-ise`, `colour`, `licence`) unless the user specifies otherwise in Section 13 of `master-cv.md`.
-- **Header:** Full contact links from `master-cv.md` with a tailored professional headline matching the target role seniority and focus.
 - **Professional Profile (3–4 sentences):** Identity, core technical specialisms, standout scale/impact metrics, and immediate value proposition for the target company.
 - **Core Competencies / Key Skills:** 8–12 bulleted skills prioritized specifically for the job spec.
 - **Employment History:**
   - Reverse chronological order.
+  - Role header format:
+    ```markdown
+    ### [Role Title] — [Company Name]
+    *[YYYY-MM – Present/YYYY-MM] | [Location]*
+    ```
   - Highlight 3–5 high-impact bullet points for recent/relevant roles using the formula:
     `[Active Verb] + [Context / Challenge] + [Action / Technologies] + [Measurable Outcome / Business Impact]`
   - Prioritize achievements matching the job spec; de-emphasize or omit irrelevant achievements.
