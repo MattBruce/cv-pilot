@@ -109,7 +109,7 @@ Write `applications/<application-folder>/cover-letter.md` adhering strictly to t
 
 ### Step 5: Compile ATS-Compliant PDF (`tailored-cv.pdf`)
 If `typst` is installed on the system (check via `which typst`):
-1. Execute: `python3 scripts/render_cv_pdf.py applications/<application-folder>/tailored-cv.md`
+1. Execute: `python3 scripts/render_cv_pdf.py applications/<application-folder>/tailored-cv.md` (pass `--paper us-letter`, `--lang`, or `--region` if Section 13 of `master-cv.md` specifies another paper size or locale).
 2. This generates a publication-grade, ATS-compliant 2-page PDF (`tailored-cv.pdf`) using Typst.
 3. If Typst is not installed, skip this step, tell the user the install command for their OS (`brew install typst` on macOS, `snap install typst` on Linux, `winget install typst` on Windows), and offer to install it for them (only installing if they confirm, then compiling `tailored-cv.pdf`).
 

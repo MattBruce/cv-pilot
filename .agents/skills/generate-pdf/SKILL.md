@@ -27,7 +27,7 @@ Activate this skill when:
    - Resolve the target markdown file (defaults to `tailored-cv.md` in the specified directory).
 
 3. **Execute Compilation:**
-   - Run the compiler script:
+   - Run the compiler script (pass `--paper us-letter`, `--lang`, or `--region` if Section 13 of `master-cv.md` specifies another paper size or locale):
      ```bash
      python3 scripts/render_cv_pdf.py <path/to/tailored-cv.md>
      ```
