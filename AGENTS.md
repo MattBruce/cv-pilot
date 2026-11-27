@@ -103,7 +103,7 @@ When the user instructs you to prepare, tailor, or generate an application for a
 5. **Compile PDF (Automated via Typst):**
    - Check if `typst` is installed (`which typst`).
    - If installed, run: `python3 scripts/render_cv_pdf.py applications/<folder>/tailored-cv.md` to generate `tailored-cv.pdf`.
-   - If not installed, skip compilation and remind the user that installing Typst (`brew install typst`) enables one-click PDF compilation.
+   - If not installed, skip compilation, tell the user the install command for their OS (`brew install typst` on macOS, `snap install typst` on Linux, `winget install typst` on Windows), and offer to install it for them (only installing if they confirm, then compiling the PDF).
 6. **Report to User:**
    - Summarize the gap analysis (strengths, alignment, gaps).
    - Confirm generated files (`tailored-cv.md`, `cover-letter.md`, and `tailored-cv.pdf`).
@@ -122,7 +122,7 @@ When the user asks to add new skills, projects, roles, or URLs to `master-cv.md`
 
 ### Task 3: Compile / Recompile PDF on Demand
 When the user asks to generate, compile, or recompile a PDF (e.g. `"Generate PDF for applications/YYYY-MM_role/tailored-cv.md"`):
-1. Check if `typst` is installed (`which typst`). If missing, inform the user to install it via `brew install typst`.
+1. Check if `typst` is installed (`which typst`). If missing, tell the user the install command for their OS (`brew install typst` on macOS, `snap install typst` on Linux, `winget install typst` on Windows) and offer to install it for them (only installing if they confirm).
 2. Execute: `python3 scripts/render_cv_pdf.py <path_to_tailored_cv.md>`.
 3. Confirm compilation success and provide the output path `<folder>/tailored-cv.pdf`.
 4. If the user wants to adjust page breaks, remind them they can place `<!-- pagebreak -->` anywhere in the Markdown and re-run.

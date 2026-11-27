@@ -50,7 +50,7 @@ An AI-augmented career knowledge base and application generator. Store your enti
 
 Open [`master-cv.md`](master-cv.md) and fill in your career history.
 
-The file is structured into sections covering your career history, skills, education, certifications, and application preferences. The more detail you add, the better your tailored outputs will be. Focus on **facts, metrics, and specific contributions** — rough notes are fine.
+The file is structured into sections covering your career history, skills, education, certifications, and **Section 13 (`Application Preferences & AI Instructions`)** where you can set your preferred language/spelling, tone of voice, and custom tailoring rules without editing `prompts/`. The more detail you add, the better your tailored outputs will be. Focus on **facts, metrics, and specific contributions** — rough notes are fine.
 
 ---
 

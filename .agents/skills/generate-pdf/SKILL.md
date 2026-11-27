@@ -21,8 +21,7 @@ Activate this skill when:
 
 1. **Verify Prerequisites:**
    - Check if `typst` is installed: `which typst`.
-   - If not installed, inform the user:
-     > *"Typst is required for automated PDF compilation. You can install it with: `brew install typst`."*
+   - If not installed, tell the user the install command for their OS (`brew install typst` on macOS, `snap install typst` on Linux, `winget install typst` on Windows) and offer to install it for them (only installing if they confirm, then proceeding with compilation).
 
 2. **Identify Target File:**
    - Resolve the target markdown file (defaults to `tailored-cv.md` in the specified directory).

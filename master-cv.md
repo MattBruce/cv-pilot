@@ -237,7 +237,8 @@ Edit these to match your personal preferences.
   - **Preferred cover letter openers:** [e.g. "I would like to be considered for [Role] at [Company]..." or leading directly with a technical problem-solving hook.]
   - **Phrases & openers to avoid:** [e.g. Avoid "I am writing to apply for...", "I am thrilled to submit...", "dynamic synergy", "rockstar developer"]
   - **Per-Application Overrides:** [Note: Users can place role-specific tone preferences in a `notes.md` or at the top of `job-spec.md` in any `applications/<folder>/`.]
-- **Spelling:** UK English (or US English if applying to US firms)
+- **Language / Spelling:** UK English (or US English if applying to US firms, or another target language)
+- **Additional instructions:** [Optional: any extra rules for tailoring CVs or cover letters, e.g. formatting preferences, sections to always include/omit]
 - **Sensitive information / Claims to handle carefully:**
   - [e.g. "Do not mention Client X by name; refer to them as 'a Tier-1 UK High Street Bank'"]
   - [e.g. "Metrics for Project Y are approximate — do not state them as audit-verified."]

@@ -19,10 +19,10 @@ Your task is to generate a tailored, ATS-compliant, high-impact CV for a target 
 [PASTE OR REFERENCE master-cv.md HERE]
 
 3. Target Constraints:
-- Length: Max 2 pages (~800–1,000 words total)
-- Style: Direct, plain English, metric-driven, UK English spelling (unless specified otherwise)
-- Voice: Natural, specific, and recognisably human; preserve the candidate's own wording and point of view where the Master CV provides it
-- Target Title: [Optional: specify exact desired title, or leave blank to derive from JD]
+- Length: Max 2 pages (~800–1,000 words total), or as specified in **Section 13** (`Application Preferences & AI Instructions`) of `master-cv.md`
+- Style & Language: Direct, plain English, metric-driven, UK English spelling by default (follow **Section 13** of `master-cv.md` for spelling, language, and any additional instructions)
+- Voice: Natural, specific, and recognisably human; follow **Section 13** of `master-cv.md` and preserve the candidate's own wording and point of view where the Master CV provides it
+- Target Title: [Optional: specify exact desired title, or leave blank to derive from JD / Section 13]
 
 ---
 

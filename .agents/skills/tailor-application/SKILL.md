@@ -111,7 +111,7 @@ Write `applications/<application-folder>/cover-letter.md` adhering strictly to t
 If `typst` is installed on the system (check via `which typst`):
 1. Execute: `python3 scripts/render_cv_pdf.py applications/<application-folder>/tailored-cv.md`
 2. This generates a publication-grade, ATS-compliant 2-page PDF (`tailored-cv.pdf`) using Typst.
-3. If Typst is not installed, skip this step and add a friendly note informing the user to run `brew install typst` to enable automatic PDF generation.
+3. If Typst is not installed, skip this step, tell the user the install command for their OS (`brew install typst` on macOS, `snap install typst` on Linux, `winget install typst` on Windows), and offer to install it for them (only installing if they confirm, then compiling `tailored-cv.pdf`).
 
 ### Step 6: Report to User
 Provide a concise summary in the chat response:
