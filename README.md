@@ -101,6 +101,8 @@ cv-pilot includes a built-in compiler powered by [Typst](https://typst.app/) to 
 
 1. **Install Typst (once)** — see the Prerequisites table above for your platform.
 2. **Automated upon Application Creation:** Coding agents will automatically compile `tailored-cv.pdf` and `cover-letter.pdf` alongside their Markdown sources during tailoring.
+   - Cover letters use the formal format defined in `prompts/cover-letter.md`: contact header, date, recipient, salutation, body, and sign-off. The renderer requires the matching frontmatter so the PDF has the same structure every time.
+   - CV headers are left-aligned with divider rules around contact details. Hyperlinks display their destination URLs so printed copies remain usable.
 3. **Manual Recompilation on Demand:**
    - **Ask Your Coding Agent:**
      > *"Generate PDF for `applications/2026-11_stripe_staff-engineer/tailored-cv.md`"*

@@ -55,6 +55,8 @@ Draft the tailored CV in clean Markdown using standard single-column layout adhe
    - Do NOT use label prefixes (e.g. write `alex@example.com`, not `Email: alex@example.com`).
    - Do NOT list each contact field on its own line; group them into lines 4 and 5 exactly as shown.
    - Keep right-to-work information discreet and paired with location.
+   - The PDF header is left-aligned, with a divider between the identity/specialisms and contact details, and another divider below the contact block.
+   - For every Markdown hyperlink in the CV, use the destination URL as its visible link text. This keeps printed copies useful when links cannot be clicked.
 
 2. **Section Headings:**
    - Use bold markdown headings (`## HEADING NAME`) in uppercase.

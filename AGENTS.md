@@ -91,6 +91,7 @@ When the user instructs you to prepare, tailor, or generate an application for a
      - Line 5: `Email • Phone • LinkedIn • GitHub/Portfolio` (grouped on one line)
      - Do NOT use label prefixes (e.g. write `alex@example.com`, not `Email: alex@example.com`).
      - Do NOT list each contact field on its own line; group them into lines 4 and 5 exactly as shown.
+     - CV PDFs use a left-aligned identity block and dividers around the contact block. Render hyperlink destination URLs as visible text for printed copies.
    - Bold uppercase section headings (`## HEADING NAME`) with subtle horizontal dividers.
    - Tailor professional profile (3–4 sentences) to the target role.
    - Select 8–12 relevant skills.
@@ -102,6 +103,7 @@ When the user instructs you to prepare, tailor, or generate an application for a
    - Paragraph 1: The Hook & role alignment using natural phrasing (e.g. *"I would like to be considered for..."* or leading directly into the technical hook; never use robotic boilerplate like *"I am writing to apply for..."*).
    - Paragraphs 2–3: 2–3 concrete, evidence-backed achievements solving the company's stated challenges.
    - Paragraph 4: Alignment with technical mission & confident close.
+   - Use the formal letter YAML frontmatter defined in `prompts/cover-letter.md` for sender contact details, date, recipient, salutation, and sign-off. Keep only the letter body after the frontmatter; the renderer supplies the letterhead and closing.
 5. **Compile PDFs (Automated via Typst):**
    - Check if `typst` is installed (`which typst`).
    - If installed, run the renderer for both Markdown files:
@@ -128,6 +130,6 @@ When the user asks to add new skills, projects, roles, or URLs to `master-cv.md`
 ### Task 3: Compile / Recompile PDF on Demand
 When the user asks to generate, compile, or recompile a PDF (e.g. `"Generate PDF for applications/YYYY-MM_role/tailored-cv.md"` or `cover-letter.md`):
 1. Check if `typst` is installed (`which typst`). If missing, tell the user the install command for their OS (`brew install typst` on macOS, `snap install typst` on Linux, `winget install typst` on Windows) and offer to install it for them (only installing if they confirm).
-2. Execute: `python3 scripts/render_application_pdf.py <path_to_markdown_file>` (pass `--paper`, `--lang`, or `--region` if Section 13 of `master-cv.md` specifies another paper size or locale). The output uses the same basename, so `cover-letter.md` produces `cover-letter.pdf`.
+2. Execute: `python3 scripts/render_application_pdf.py <path_to_markdown_file>` (pass `--paper`, `--lang`, or `--region` if Section 13 of `master-cv.md` specifies another paper size or locale). The output uses the same basename, so `cover-letter.md` produces `cover-letter.pdf`. Cover letters require the structured frontmatter defined in `prompts/cover-letter.md`.
 3. Confirm compilation success and provide the output path.
 4. If the user wants to adjust page breaks, remind them they can place `<!-- pagebreak -->` anywhere in the Markdown and re-run.

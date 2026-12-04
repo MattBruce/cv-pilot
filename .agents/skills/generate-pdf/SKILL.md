@@ -29,10 +29,10 @@ Activate this skill when:
 3. **Execute Compilation:**
    - Run the compiler script (pass `--paper us-letter`, `--lang`, or `--region` if Section 13 of `master-cv.md` specifies another paper size or locale):
      ```bash
-     python3 scripts/render_cv_pdf.py <path/to/tailored-cv.md-or-cover-letter.md>
+     python3 scripts/render_application_pdf.py <path/to/tailored-cv.md-or-cover-letter.md>
      ```
 
 4. **Verify & Report:**
    - Ensure the process exited with code 0.
-   - Confirm the output path. The renderer infers the cover letter layout from the `cover-letter.md` filename; `--type cover-letter` can select it explicitly for other filenames.
+   - Confirm the output path. The renderer infers the cover letter layout from the `cover-letter.md` filename; cover-letter Markdown must include the letter frontmatter defined in `prompts/cover-letter.md`.
    - Remind the user that inserting `<!-- pagebreak -->` anywhere in the Markdown allows them to adjust the page break point if needed.

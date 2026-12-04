@@ -82,6 +82,7 @@ Write `applications/<application-folder>/tailored-cv.md` adhering strictly to th
   - Do NOT use label prefixes (e.g. write `alex@example.com`, not `Email: alex@example.com`).
   - Do NOT list each contact field on its own line; group them into lines 4 and 5 exactly as shown.
   - Keep right-to-work information discreet and paired with location.
+  - The PDF CV header is left-aligned, with dividers around the contact block. Render the destination URL as the visible text for every hyperlink so printed copies remain usable.
 - **Section Headings:** Use bold uppercase markdown headings (e.g. `## PROFESSIONAL PROFILE`, `## CORE COMPETENCIES`, `## EMPLOYMENT HISTORY`).
 - **Spelling:** Default to UK English (`-ise`, `colour`, `licence`) unless the user specifies otherwise in Section 13 of `master-cv.md`.
 - **Professional Profile (3–4 sentences):** Identity, core technical specialisms, standout scale/impact metrics, and immediate value proposition for the target company.
@@ -111,11 +112,12 @@ Write `applications/<application-folder>/cover-letter.md` adhering strictly to t
   2. **The Evidence (1–2 paragraphs):** Directly address the 2–3 biggest problems in the JD using concrete achievements, technologies, and metrics from `master-cv.md`.
   3. **Why This Team / Role:** Authentic alignment with the company's problem space, technical direction, or product scale.
   4. **The Close:** Confident, polite invitation for a technical discussion.
+- **Formal Letter Format:** Start with the YAML frontmatter format in `prompts/cover-letter.md`, populated with the candidate's verified contact details, the application date, recipient and company. If no person is named, address the letter to `Hiring Manager`, use `Dear Hiring Manager,`, and close with `Yours faithfully,`. Follow the frontmatter with body paragraphs only; the renderer supplies the letterhead, recipient block, salutation, and signature.
 
 ### Step 5: Compile Application PDFs (`tailored-cv.pdf` and `cover-letter.pdf`)
 If `typst` is installed on the system (check via `which typst`):
-1. Execute: `python3 scripts/render_cv_pdf.py applications/<application-folder>/tailored-cv.md` (pass `--paper us-letter`, `--lang`, or `--region` if Section 13 of `master-cv.md` specifies another paper size or locale).
-2. Execute: `python3 scripts/render_cv_pdf.py applications/<application-folder>/cover-letter.md` to generate `cover-letter.pdf` with the cover letter layout. The renderer infers this layout from the filename.
+1. Execute: `python3 scripts/render_application_pdf.py applications/<application-folder>/tailored-cv.md` (pass `--paper us-letter`, `--lang`, or `--region` if Section 13 of `master-cv.md` specifies another paper size or locale).
+2. Execute: `python3 scripts/render_application_pdf.py applications/<application-folder>/cover-letter.md` to generate `cover-letter.pdf` with the cover letter layout. The renderer infers this layout from the filename.
 3. The renderer generates `tailored-cv.pdf` and `cover-letter.pdf` alongside their Markdown sources.
 4. If Typst is not installed, skip this step, tell the user the install command for their OS (`brew install typst` on macOS, `snap install typst` on Linux, `winget install typst` on Windows), and offer to install it for them only if they confirm.
 

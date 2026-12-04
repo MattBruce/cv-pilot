@@ -52,14 +52,16 @@ def convert_inline_markdown(text: str) -> str:
     text = escape_typst_text(text)
 
     # Restore links
-    for idx, (label, url) in enumerate(links):
-        clean_label = escape_typst_text(label)
+    for idx, (_label, url) in enumerate(links):
         # Ensure url has scheme if needed or mailto
         if '@' in url and not url.startswith('mailto:') and not url.startswith('http'):
             link_url = f"mailto:{url}"
+            display_url = url
         else:
             link_url = url
-        typst_link = f'#link("{link_url}")[{clean_label}]'
+            display_url = url[len("mailto:"):] if url.startswith("mailto:") else url
+        safe_link_url = link_url.replace("\\", "\\\\").replace('"', '\\"')
+        typst_link = f'#link("{safe_link_url}")[{escape_typst_text(display_url)}]'
         text = text.replace(f"__LINK_PLACEHOLDER_{idx}__", typst_link)
 
     return text
@@ -246,10 +248,14 @@ def parse_markdown_to_typst(
         spec_items = [convert_inline_markdown(part.strip()) for part in re.split(r'[\u2022|]', specialisms_line) if part.strip()]
         spec_formatted = " #h(5pt) • #h(5pt) ".join(spec_items)
         header_parts.append('#v(4pt)')
-        header_parts.append(f'#text(size: 11pt, weight: "medium", fill: rgb("#1f2328"))[{spec_formatted}] \\')
+        header_parts.append(f'#text(size: 11pt, weight: "medium", fill: rgb("#57606a"))[{spec_formatted}] \\')
 
     if contact_lines:
-        header_parts.append('#v(4pt)')
+        header_parts.extend([
+            '#v(14pt)',
+            '#line(length: 100%, stroke: 0.8pt + rgb("#b7c3d0"))',
+            '#v(12pt)',
+        ])
         # Flatten all contact items and classify into two tiers:
         #   Tier 1 (location): Location, right-to-work, visa, nationality
         #   Tier 2 (links):    Email, phone, LinkedIn, GitHub, portfolio, etc.
@@ -277,6 +283,10 @@ def parse_markdown_to_typst(
 
         contact_block_inner = " \\\n    ".join(tiers)
         header_parts.append(f'#text(size: 10pt, fill: rgb("#57606a"))[\n    {contact_block_inner}\n  ]')
+        header_parts.extend([
+            '#v(12pt)',
+            '#line(length: 100%, stroke: 0.8pt + rgb("#b7c3d0"))',
+        ])
 
     header_typst = "\n  ".join(header_parts)
 
@@ -307,7 +317,7 @@ def parse_markdown_to_typst(
 #set list(spacing: 5pt, marker: text(fill: rgb("#57606a"))[•])
 
 // Header
-#align(center)[
+#align(left)[
   {header_typst}
 ]
 
@@ -319,37 +329,86 @@ def parse_markdown_to_typst(
 
 
 def parse_cover_letter_to_typst(md_content: str, paper: str = "a4", lang: str = "en", region: str = "gb") -> str:
-    """Render a cover letter as a clean, left-aligned business letter."""
+    """Render a cover letter using the repository's structured letter format."""
+    lines = md_content.splitlines()
+    if not lines or lines[0].strip() != "---":
+        raise ValueError(
+            "Cover letters must start with YAML frontmatter containing sender, recipient, "
+            "date, salutation, and sign-off details. See prompts/cover-letter.md for the format."
+        )
+
+    try:
+        frontmatter_end = next(i for i, line in enumerate(lines[1:], start=1) if line.strip() == "---")
+    except StopIteration as exc:
+        raise ValueError("Cover letter YAML frontmatter is missing its closing '---'.") from exc
+
+    metadata = {}
+    for line in lines[1:frontmatter_end]:
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        key, separator, value = line.partition(":")
+        if not separator:
+            raise ValueError(f"Invalid cover letter frontmatter line: {line}")
+        metadata[key.strip()] = value.strip().strip("\"'")
+
+    required_fields = (
+        "sender_name", "sender_location", "sender_email", "sender_phone", "letter_date",
+        "recipient_name", "recipient_company", "salutation", "signoff",
+    )
+    missing_fields = [field for field in required_fields if not metadata.get(field)]
+    if missing_fields:
+        raise ValueError("Cover letter frontmatter is missing: " + ", ".join(missing_fields))
+
+    def typst_link(url: str, label: str) -> str:
+        safe_url = url.replace("\\", "\\\\").replace('"', '\\"')
+        return f'#link("{safe_url}")[{escape_typst_text(label)}]'
+
+    contact_line = " #h(5pt) • #h(5pt) ".join((
+        convert_inline_markdown(metadata["sender_location"]),
+        typst_link("mailto:" + metadata["sender_email"], metadata["sender_email"]),
+        convert_inline_markdown(metadata["sender_phone"]),
+    ))
+    social_links = []
+    for field in ("sender_linkedin", "sender_portfolio"):
+        if metadata.get(field):
+            social_links.append(typst_link(metadata[field], metadata[field]))
+    social_line = " #h(5pt) • #h(5pt) ".join(social_links)
+
     body_elements = []
-    for line in md_content.splitlines():
+    for line in lines[frontmatter_end + 1:]:
         sline = line.strip()
         if not sline:
-            body_elements.append("#v(7pt)\n")
+            body_elements.append("#v(8pt)\n")
         elif sline in ("<!-- pagebreak -->", "<pagebreak>", "\\pagebreak"):
             body_elements.append("#pagebreak()\n")
-        elif sline == "---":
-            body_elements.append("#v(5pt)\n")
-        elif sline.startswith("# "):
-            title = convert_inline_markdown(sline[2:].strip())
-            body_elements.append(f'#text(size: 18pt, weight: "bold", fill: rgb("#1f2328"))[{title}]\\\n#v(8pt)\n')
-        elif sline.startswith("## "):
-            heading = convert_inline_markdown(sline[3:].strip())
-            body_elements.append(f'#text(size: 12pt, weight: "bold", fill: rgb("#1f2328"))[{heading}]\\\n#v(4pt)\n')
         elif sline.startswith("- "):
             body_elements.append(f'- {convert_inline_markdown(sline[2:].strip())}\n')
         else:
             body_elements.append(f'{convert_inline_markdown(sline)}\n\n')
 
     region_line = f'\n  region: "{region}",' if region else ""
+    sender_name = escape_typst_text(metadata["sender_name"])
+    recipient_parts = [escape_typst_text(metadata["recipient_name"])]
+    if metadata.get("recipient_title"):
+        recipient_parts.append(escape_typst_text(metadata["recipient_title"]))
+    recipient_parts.append(escape_typst_text(metadata["recipient_company"]))
+    recipient_block = " #linebreak() ".join(recipient_parts)
+    header_parts = [
+        f'#text(size: 18pt, weight: "bold", fill: rgb("#1f2328"))[{sender_name}]\\',
+        '#v(3pt)',
+        f'#text(size: 9pt, fill: rgb("#57606a"))[{contact_line}]\\',
+    ]
+    if social_line:
+        header_parts.append(f'#text(size: 9pt, fill: rgb("#57606a"))[{social_line}]\\')
+    header_rendered = "\n".join(header_parts)
+    body_rendered = "".join(body_elements)
+    date_display = escape_typst_text(metadata["letter_date"])
+    salutation = escape_typst_text(metadata["salutation"])
+    signoff = escape_typst_text(metadata["signoff"])
     return f"""// Auto-generated by Master CV Typst Compiler
 #set page(
   paper: "{paper}",
   margin: (x: 2.2cm, top: 2cm, bottom: 2cm),
-  footer: context [
-    #align(center)[
-      #text(fill: rgb("#6e7781"), size: 8pt)[Cover Letter #h(6pt) | #h(6pt) Page #counter(page).display("1 of 1", both: true)]
-    ]
-  ]
 )
 
 #set text(
@@ -364,7 +423,19 @@ def parse_cover_letter_to_typst(md_content: str, paper: str = "a4", lang: str = 
 #set list(spacing: 5pt, marker: text(fill: rgb("#57606a"))[•])
 
 #align(left)[
-{"".join(body_elements)}
+{header_rendered}
+#v(18pt)
+#align(right)[#text(size: 10pt)[{date_display}]]
+#v(10pt)
+#text(size: 10pt)[{recipient_block}]
+#v(14pt)
+{salutation}
+#v(8pt)
+{body_rendered}
+#v(8pt)
+{signoff}\\
+#v(4pt)
+#text(weight: "bold")[{sender_name}]
 ]
 """
 
