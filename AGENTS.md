@@ -55,7 +55,7 @@ Before using this repository, ensure the following are available:
 │       └── generate-pdf/        # Skill: Standalone ATS PDF compilation from markdown
 │           └── SKILL.md
 ├── scripts/
-│   └── render_cv_pdf.py         # Typst PDF compiler engine
+│   └── render_application_pdf.py # Typst PDF compiler engine
 └── AGENTS.md                    # This universal instruction file
 ```
 
@@ -102,13 +102,16 @@ When the user instructs you to prepare, tailor, or generate an application for a
    - Paragraph 1: The Hook & role alignment using natural phrasing (e.g. *"I would like to be considered for..."* or leading directly into the technical hook; never use robotic boilerplate like *"I am writing to apply for..."*).
    - Paragraphs 2–3: 2–3 concrete, evidence-backed achievements solving the company's stated challenges.
    - Paragraph 4: Alignment with technical mission & confident close.
-5. **Compile PDF (Automated via Typst):**
+5. **Compile PDFs (Automated via Typst):**
    - Check if `typst` is installed (`which typst`).
-   - If installed, run: `python3 scripts/render_cv_pdf.py applications/<folder>/tailored-cv.md` to generate `tailored-cv.pdf` (pass `--paper us-letter`, `--lang`, or `--region` if Section 13 of `master-cv.md` specifies another locale or paper size).
+   - If installed, run the renderer for both Markdown files:
+     - `python3 scripts/render_application_pdf.py applications/<folder>/tailored-cv.md` to generate `tailored-cv.pdf`.
+     - `python3 scripts/render_application_pdf.py applications/<folder>/cover-letter.md` to generate `cover-letter.pdf`.
+   - The renderer infers the cover letter layout from the `cover-letter.md` filename. Pass `--paper us-letter`, `--lang`, or `--region` if Section 13 of `master-cv.md` specifies another locale or paper size.
    - If not installed, skip compilation, tell the user the install command for their OS (`brew install typst` on macOS, `snap install typst` on Linux, `winget install typst` on Windows), and offer to install it for them (only installing if they confirm, then compiling the PDF).
 6. **Report to User:**
    - Summarize the gap analysis (strengths, alignment, gaps).
-   - Confirm generated files (`tailored-cv.md`, `cover-letter.md`, and `tailored-cv.pdf`).
+   - Confirm generated files (`tailored-cv.md`, `cover-letter.md`, `tailored-cv.pdf`, and `cover-letter.pdf` when Typst is available).
    - Output a **Verification Checklist** of numbers, metrics, or assumptions for the user to review before submission.
 
 ---
@@ -123,8 +126,8 @@ When the user asks to add new skills, projects, roles, or URLs to `master-cv.md`
 ---
 
 ### Task 3: Compile / Recompile PDF on Demand
-When the user asks to generate, compile, or recompile a PDF (e.g. `"Generate PDF for applications/YYYY-MM_role/tailored-cv.md"`):
+When the user asks to generate, compile, or recompile a PDF (e.g. `"Generate PDF for applications/YYYY-MM_role/tailored-cv.md"` or `cover-letter.md`):
 1. Check if `typst` is installed (`which typst`). If missing, tell the user the install command for their OS (`brew install typst` on macOS, `snap install typst` on Linux, `winget install typst` on Windows) and offer to install it for them (only installing if they confirm).
-2. Execute: `python3 scripts/render_cv_pdf.py <path_to_tailored_cv.md>` (pass `--paper`, `--lang`, or `--region` if Section 13 of `master-cv.md` specifies another paper size or locale).
-3. Confirm compilation success and provide the output path `<folder>/tailored-cv.pdf`.
+2. Execute: `python3 scripts/render_application_pdf.py <path_to_markdown_file>` (pass `--paper`, `--lang`, or `--region` if Section 13 of `master-cv.md` specifies another paper size or locale). The output uses the same basename, so `cover-letter.md` produces `cover-letter.pdf`.
+3. Confirm compilation success and provide the output path.
 4. If the user wants to adjust page breaks, remind them they can place `<!-- pagebreak -->` anywhere in the Markdown and re-run.

@@ -27,7 +27,7 @@ An AI-augmented career knowledge base and application generator. Store your enti
 │       └── generate-pdf/        # Skill: Standalone ATS PDF compilation from markdown
 │           └── SKILL.md
 ├── scripts/
-│   └── render_cv_pdf.py         # Typst PDF compiler engine
+│   └── render_application_pdf.py # Typst PDF compiler engine
 ├── prompts/
 │   ├── tailor-cv.md             # Reusable prompt & ATS constraints for CV tailoring
 │   └── cover-letter.md          # Reusable prompt & constraints for cover letters
@@ -79,7 +79,7 @@ Your IDE's coding agent (AGY, Claude Code, Cursor, Codex, etc.) has direct files
    - Perform a **Gap Analysis** (matching strengths, terminology mapping, missing requirements).
    - Write `tailored-cv.md` directly into the subfolder.
    - Write `cover-letter.md` directly into the subfolder.
-   - Automatically compile `tailored-cv.pdf` using **Typst** (if installed).
+   - Automatically compile `tailored-cv.pdf` and `cover-letter.pdf` using **Typst** (if installed).
    - Output a **Verification Checklist** for you to confirm before sending.
 
 ---
@@ -100,14 +100,16 @@ If you're using a web chat interface (ChatGPT, Claude.ai, Gemini):
 cv-pilot includes a built-in compiler powered by [Typst](https://typst.app/) to render publication-grade, ATS-compliant vector PDFs:
 
 1. **Install Typst (once)** — see the Prerequisites table above for your platform.
-2. **Automated upon Application Creation:** Coding agents will automatically compile `tailored-cv.pdf` alongside `tailored-cv.md` during tailoring.
+2. **Automated upon Application Creation:** Coding agents will automatically compile `tailored-cv.pdf` and `cover-letter.pdf` alongside their Markdown sources during tailoring.
 3. **Manual Recompilation on Demand:**
    - **Ask Your Coding Agent:**
      > *"Generate PDF for `applications/2026-11_stripe_staff-engineer/tailored-cv.md`"*
+     > *"Generate PDF for `applications/2026-11_stripe_staff-engineer/cover-letter.md`"*
      > *(or `/generate-pdf applications/2026-11_stripe_staff-engineer/tailored-cv.md` in AGY)*
    - **Terminal CLI:**
      ```bash
-     python3 scripts/render_cv_pdf.py applications/2026-11_stripe_staff-engineer/tailored-cv.md
+     python3 scripts/render_application_pdf.py applications/2026-11_stripe_staff-engineer/tailored-cv.md
+     python3 scripts/render_application_pdf.py applications/2026-11_stripe_staff-engineer/cover-letter.md
      ```
 4. **Custom Page Breaks:** Insert `<!-- pagebreak -->` anywhere in `tailored-cv.md` and recompile to control page layout.
 
@@ -135,7 +137,7 @@ master-cv.md  +  job-spec.md
         │
         ├── Gap Analysis & Alignment
         ├── tailored-cv.md  ──▶  tailored-cv.pdf (via Typst)
-        └── cover-letter.md
+        └── cover-letter.md ──▶  cover-letter.pdf (via Typst)
 ```
 
 ---

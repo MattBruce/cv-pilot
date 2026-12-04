@@ -112,15 +112,16 @@ Write `applications/<application-folder>/cover-letter.md` adhering strictly to t
   3. **Why This Team / Role:** Authentic alignment with the company's problem space, technical direction, or product scale.
   4. **The Close:** Confident, polite invitation for a technical discussion.
 
-### Step 5: Compile ATS-Compliant PDF (`tailored-cv.pdf`)
+### Step 5: Compile Application PDFs (`tailored-cv.pdf` and `cover-letter.pdf`)
 If `typst` is installed on the system (check via `which typst`):
 1. Execute: `python3 scripts/render_cv_pdf.py applications/<application-folder>/tailored-cv.md` (pass `--paper us-letter`, `--lang`, or `--region` if Section 13 of `master-cv.md` specifies another paper size or locale).
-2. This generates a publication-grade, ATS-compliant 2-page PDF (`tailored-cv.pdf`) using Typst.
-3. If Typst is not installed, skip this step, tell the user the install command for their OS (`brew install typst` on macOS, `snap install typst` on Linux, `winget install typst` on Windows), and offer to install it for them (only installing if they confirm, then compiling `tailored-cv.pdf`).
+2. Execute: `python3 scripts/render_cv_pdf.py applications/<application-folder>/cover-letter.md` to generate `cover-letter.pdf` with the cover letter layout. The renderer infers this layout from the filename.
+3. The renderer generates `tailored-cv.pdf` and `cover-letter.pdf` alongside their Markdown sources.
+4. If Typst is not installed, skip this step, tell the user the install command for their OS (`brew install typst` on macOS, `snap install typst` on Linux, `winget install typst` on Windows), and offer to install it for them only if they confirm.
 
 ### Step 6: Report to User
 Provide a concise summary in the chat response:
-1. **Summary of Action:** Confirm `tailored-cv.md`, `cover-letter.md`, and (if compiled) `tailored-cv.pdf` have been generated.
+1. **Summary of Action:** Confirm `tailored-cv.md`, `cover-letter.md`, and (if compiled) `tailored-cv.pdf` and `cover-letter.pdf` have been generated.
 2. **Gap Analysis Summary:** Core strengths leveraged, terminology aligned, and identified gaps.
 3. **Verification Checklist:** List all metrics, dates, or assumptions the user must verify before submitting.
 
