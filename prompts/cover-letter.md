@@ -20,7 +20,7 @@ Draft a compelling, concise, and authentic cover letter for the role described b
 
 3. Target Constraints:
 - Length: Max 350–400 words (3-4 paragraphs)
-- Tone: Check **Section 13** (`Application Preferences & AI Instructions`) of `master-cv.md` for the user's personal tone preferences (typically conversational yet authoritative, direct, and human).
+- Tone: Check **Section 13** (`Application Preferences & AI Instructions`) of `master-cv.md` for global preferences and any inline `<!-- @agent: ... -->` comments for item-specific hints (typically conversational yet authoritative, direct, and human; never include raw HTML comments in the output).
 - Openers: Use natural, confident openers (e.g. "I would like to be considered for..." or leading straight into the technical hook). Never use stiff robotic boilerplate like "I am writing to apply for..." or "I am pleased to submit my application".
 - Clichés: Strictly avoid corporate buzzword fluff ("thrilled to apply", "dynamic synergy", "rockstar developer", "passionate self-starter").
 - Voice: Sound like the candidate, not a polished template. Preserve their phrasing and point of view from Section 13 and the Master CV where available.

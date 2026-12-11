@@ -30,7 +30,7 @@ master-cv.md  +  job description (file or pasted in chat)
 Open [`master-cv.md`](master-cv.md) and populate your career history.
 
 - **Rough notes are fine:** Focus on accurate dates, metrics, tools, and outcomes rather than polished prose.
-- **Set your preferences once:** Use **Section 13 (`Application Preferences & AI Instructions`)** to define your tone of voice, spelling (`en-GB` / `en-US`), target roles, and any confidential client boundaries.
+- **Set your preferences once:** Use **Section 13 (`Application Preferences & AI Instructions`)** for broad rules (tone, spelling, target roles, confidentiality boundaries). For occasional item-specific exceptions, add inline `<!-- @agent: ... -->` comments next to a role, bullet, skill, or project (e.g. `<!-- @agent: Always lead with this for fintech roles -->`) — use them sparingly so general rules stay clear.
 - **Ask your agent to help:** You can paste an existing CV or project notes into your coding agent chat and ask it to update `master-cv.md` for you.
 
 ---

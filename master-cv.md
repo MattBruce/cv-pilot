@@ -24,6 +24,9 @@ This is the single source of truth for your career information. It is deliberate
 - **Achievements > Responsibilities:** Separate what you accomplished from routine daily duties wherever possible.
 - **Context matters:** Include scale, constraints, your personal contribution, and measurable outcomes.
 - **Dates & numbers:** Use `YYYY-MM` for dates (`present` for current role). Mark estimates clearly (e.g. `~£500k`, `approx. 20 users`).
+- **AI hints (global vs. inline):**
+  - Use **Section 13 (`Application Preferences & AI Instructions`)** for broad rules (tone, cover letter preferences, narrative themes, target roles).
+  - Use inline `<!-- @agent: ... -->` comments next to a specific role, bullet, or project for targeted guidance (e.g. `<!-- @agent: Always lead with this for fintech roles -->`, `<!-- @agent: Omit PHP emphasis unless requested in JD -->`). Use these sparingly—reserve them for exceptions or framing nudges that the facts alone wouldn't make obvious, so hints don't conflict or dilute Section 13.
 - **Generation:** For each job application, provide this file and the job description. The AI will select, prioritise, and format relevant evidence.
 
 ---
@@ -97,6 +100,7 @@ Merge scale, metrics, and outcomes naturally rather than repeating details acros
 -->
 
 #### [Achievement title or short summary]
+<!-- @agent: [Optional item-level hint, e.g. Always lead with this for fintech roles] -->
 - **Context & Challenge:** [What problem needed solving, what constraints existed, or why it mattered]
 - **Action & Contribution:** [What you personally designed, built, led, or delivered; tools/methods used]
 - **Impact & Evidence:** [Measurable result, metric, efficiency gain, revenue, or qualitative feedback]
@@ -144,6 +148,7 @@ Avoid duplicating every single tool already tied to your roles above. Focus here
 - **[Competency]:** [Context, depth, or typical application]
 
 ## Technical skills
+<!-- @agent: [Optional skill hint, e.g. Omit PHP emphasis unless requested in JD] -->
 - **Languages & Frameworks:** [e.g. Python (expert), TypeScript (proficient), Go (familiar)]
 - **Cloud & Infrastructure:** [e.g. AWS (ECS, Lambda, Terraform), GCP, Docker, Kubernetes]
 - **Databases & Data:** [e.g. PostgreSQL, Redis, Snowflake, Kafka]
@@ -236,8 +241,9 @@ Avoid duplicating every single tool already tied to your roles above. Focus here
 # 13. Application Preferences & AI Instructions
 
 <!-- 
-Instructions directly informing how the AI tailors documents for you.
+Broad rules directly informing how the AI tailors documents for you (tone, themes, target roles, confidentiality).
 Edit these to match your personal preferences.
+For targeted exceptions on a single role, bullet, skill, or project, place an inline <!-- @agent: ... --> comment next to that item above (use sparingly so hints don't conflict with general rules here).
 -->
 
 - **Target job titles:** [e.g. Senior Software Engineer, Tech Lead, Staff Platform Engineer]
@@ -278,3 +284,4 @@ When using this master record to prepare a tailored CV or cover letter:
 6. **Format & ATS Standards:** Output clean, single-column Markdown or clean plain text. Avoid multi-column layouts, tables, text boxes, or icons.
 7. **Flag Missing Requirements:** If the job description requires a key skill that is absent from this master record, highlight it to the user in a short gap-analysis summary rather than inventing it.
 8. **Verification Checklist:** Always conclude by listing any claims, numbers, or assumptions made in the draft that the user should verify before submitting.
+9. **Follow Inline & Global AI Hints:** Respect both **Section 13** (global preferences) and any inline `<!-- @agent: ... -->` comments placed next to specific roles, achievements, skills, or projects. Apply those hints during selection and framing, and never copy raw `<!-- @agent: ... -->` comments into the generated CV or cover letter.

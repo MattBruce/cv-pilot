@@ -37,7 +37,7 @@ Activate this skill when:
 ## Step-by-Step Execution Workflow
 
 ### Step 1: Ingest & Inspect
-1. Read `master-cv.md` completely.
+1. Read `master-cv.md` completely, noting both **Section 13** (global preferences) and any inline `<!-- @agent: ... -->` comments for targeted role, bullet, skill, or project guidance (never emit raw comment tags in the generated CV or cover letter).
 2. Locate the job specification using the following lookup order:
 
    **a. `job-spec.md` exists** → use it directly as the canonical job spec.

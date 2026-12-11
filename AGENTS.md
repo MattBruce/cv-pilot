@@ -67,7 +67,7 @@ Before using this repository, ensure the following are available:
 When the user instructs you to prepare, tailor, or generate an application for a folder in `applications/` (e.g. `"Tailor an application for applications/2026-11_stripe_staff-engineer"`):
 
 1. **Read Inputs:**
-   - Read `master-cv.md` (paying close attention to **Section 13** for tone and phrasing preferences).
+   - Read `master-cv.md` (paying close attention to **Section 13** for global preferences and any inline `<!-- @agent: ... -->` comments for role-, bullet-, skill-, or project-specific guidance; never copy raw comments into generated outputs).
    - Locate the job specification in `applications/<folder>/` using the following lookup order:
      1. **`job-spec.md` exists** → use directly.
      2. **`job-spec.*` exists (any other extension)** → extract plain text, write to `job-spec.md`, confirm to user.
