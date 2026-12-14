@@ -86,7 +86,7 @@ When the user instructs you to prepare, tailor, or generate an application for a
    - Header formatting (multi-tier to prevent wrapping — each line below MUST be a separate line in the markdown):
      - Line 1: `# Candidate Name` (bold, 30–34pt equivalent)
      - Line 2: `**Professional Title**` (blue accent, 18–20pt equivalent — title ONLY, do NOT append specialisms)
-     - Line 3: `Specialism 1 • Specialism 2 • Specialism 3` (plain text, centred dot separators — NOT bold)
+     - Line 3: a concise, role-specific candidate snapshot (plain text, centred dot separators — NOT bold), using 2–4 short, evidence-backed signals that communicate the candidate's identity/seniority, relevant depth, and differentiating achievements or outcomes to a recruiter scanning quickly. Tailor it to the role and verified facts in `master-cv.md`; do not use a generic keyword list or imply an unheld title. Illustrative pattern: `[Professional identity or level] • [Relevant experience or domain depth] • [Role-relevant achievement] • [Distinctive strength]`. Use only the signals that fit the candidate and role; do not copy placeholders literally.
      - Line 4: `Location • Right-to-work / Visa status` (grouped on one line, discreetly presented)
      - Line 5: `Email • Phone • LinkedIn • GitHub/Portfolio` (grouped on one line)
      - Do NOT use label prefixes (e.g. write `alex@example.com`, not `Email: alex@example.com`).
