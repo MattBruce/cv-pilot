@@ -45,11 +45,12 @@ Draft the tailored CV in clean Markdown using standard single-column layout adhe
    ```markdown
    # [Candidate Full Name]
    **[Target Professional Title]**
-   [Specialism 1] • [Specialism 2] • [Specialism 3] • [Specialism 4]
+   [Candidate snapshot 1] • [Candidate snapshot 2] • [Candidate snapshot 3]
    [Location] • [Right-to-work / Visa Status]
    [Email] • [Phone] • [LinkedIn URL] • [GitHub / Portfolio URL]
    ```
-   - Line 2 is the professional title ONLY. Do NOT append specialisms or keywords to it.
+   - Line 2 is the candidate's established professional title ONLY. Do NOT present the target role as the candidate's current title unless it is a documented title, and do NOT append specialisms or keywords to line 2.
+   - Line 3 is a concise, role-specific snapshot of the candidate's strongest value proposition, written for a recruiter scanning quickly. Use 2–4 short, evidence-backed signals that combine identity/seniority, relevant depth, and differentiating achievements or outcomes. Tailor the signals to the role and verified evidence in `master-cv.md`; do not use a generic list of job-description keywords or imply an unheld title. Illustrative pattern: `[Professional identity or level] • [Relevant experience or domain depth] • [Role-relevant achievement] • [Distinctive strength]`. Use only the signals that fit the candidate and role; do not copy placeholders literally.
    - Line 3 is plain text (NOT bold). Use centred dot (`•`) separators.
    - Lines 4 and 5 each group related items on a SINGLE line with `•` separators.
    - Do NOT use label prefixes (e.g. write `alex@example.com`, not `Email: alex@example.com`).
