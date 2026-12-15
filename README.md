@@ -84,6 +84,7 @@ Useful options when tuning layout:
 - **Page breaks:** Insert `<!-- pagebreak -->` anywhere in `tailored-cv.md` (or `cover-letter.md`) and recompile.
 - **Paper size & locale:** The renderer defaults to A4 (`en-gb`). Pass `--paper us-letter`, `--lang`, or `--region` on the CLI, or note your preference in Section 13 of `master-cv.md`.
 - **Cover letter header details:** When editing `cover-letter.md` manually, keep the YAML frontmatter fields described in [`prompts/cover-letter.md`](prompts/cover-letter.md) intact.
+- **Cover letter signature (optional):** Place a `signature.svg` file in the application folder (next to `cover-letter.md`) and the compiler will embed it above your typed name on `cover-letter.pdf` (never on CVs). Omit the file to skip it, or use a blank `signature.svg` if you want space to sign a printed copy by hand.
 
 > **PDF Requirements:** PDF export uses **Python 3** and **[Typst](https://typst.app/)** (Markdown generation works without them). Your coding agent checks for Typst automatically and offers to install it; to install manually, run `brew install typst` (macOS), `snap install typst` (Linux), or `winget install typst` (Windows).
 

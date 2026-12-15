@@ -4,6 +4,7 @@
 # Application outputs — keep private, never commit to a public repo
 applications/*/tailored-cv.pdf
 applications/*/tailored-cv.typ
+applications/*/signature.svg
 
 # To exclude all application content entirely, uncomment the line below:
 # applications/*/
