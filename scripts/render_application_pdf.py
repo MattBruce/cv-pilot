@@ -236,12 +236,12 @@ def parse_markdown_to_typst(
 
     # Format header elements
     header_parts = [
-        f'#text(size: 30pt, weight: "bold", fill: rgb("#1f2328"))[{escape_typst_text(name)}] \\'
+        f'#text(size: 24pt, weight: "bold", fill: rgb("#1f2328"))[{escape_typst_text(name)}] \\'
     ]
 
     if headline:
         header_parts.append('#v(3pt)')
-        header_parts.append(f'#text(size: 18pt, weight: "medium", fill: rgb("#0969da"))[{escape_typst_text(headline)}] \\')
+        header_parts.append(f'#text(size: 14.5pt, weight: "medium", fill: rgb("#0969da"))[{escape_typst_text(headline)}] \\')
 
     if specialisms_line:
         # Normalise separators in specialisms line
