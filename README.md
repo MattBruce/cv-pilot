@@ -109,6 +109,8 @@ Useful options when tuning layout:
 │   ├── README.md
 │   └── YYYY-MM_company_role/
 │       ├── job-spec.md            # Target job description
+│       ├── notes.md               # Optional: referral context, salary targets, tone overrides
+│       ├── signature.svg          # Optional: embedded on cover-letter.pdf if present
 │       ├── tailored-cv.md / .pdf  # Generated CV
 │       └── cover-letter.md / .pdf # Generated cover letter
 ├── prompts/                       # Prompt templates (used for web chat & formatting reference)
